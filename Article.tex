@@ -1,0 +1,296 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sig}{\Sigma}
+\newcommand{\dd}{\,d}
+\title{The weakest stellar magnetic signal\\at the Doppler resolution transition}
+\author{Nataliya Polikarpova\\[4pt]
+\small Faculty of Physics, M.V. Lomonosov Moscow State University\\
+\small\href{https://orcid.org/0009-0001-4898-207X}{ORCID 0009-0001-4898-207X}}
+\date{27 December 2026}
+\hypersetup{pdftitle={The weakest stellar magnetic signal at the Doppler resolution transition},pdfauthor={Nataliya Polikarpova}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We obtain a variational formula for the exponential attenuation of the least visible unit field in the model of Zhang and Cui. For a Gaussian of standard deviation $\tau/\sqrt L$, the minimum is $\exp[-L\,\mathcal R(4\tau^2)+o(L)]$ for every $\tau>0$, where $\mathcal R$ is given by the optimizer in Theorem~1. A reflected Gaussian determinant leads to a fluid action with equal boundary laws. Averaging over degrees at fixed physical width recovers the first difference of a free energy. Two monotonicities exclude exceptional widths where this free energy might have a corner.
+\end{abstract}
+
+\section{Model and answer}
+We address Physics Commons proposal \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/10728}{\#10728} \cite{ZC}. Write $k=(0,\sin i,\cos i)$ with $i=\pi/3$ (the proof works for fixed $0<i<\pi/2$). For $R\ge1$, $\omega\in S^2$, put
+\[
+ B=-\nabla\sum_{\ell=1}^L a_\ell R^{-\ell-1}P_\ell(k\cdot\omega),
+ \qquad B_*^2=\sum_{\ell=1}^L(\ell+1)a_\ell^2 .
+\]
+Here $P_\ell(1)=1$ for the Legendre polynomials and the coefficients are real.
+Set $r(x)=\sqrt{1-x^2}$ on $[-1,1]$. With uniform projected brightness,
+\[
+ g_a(x)=\int_{-r(x)}^{r(x)} B_z(x,y,\sqrt{r(x)^2-y^2})\dd y,\qquad
+ s_L(\sigma)=\min_{B_*=1}\|G_\sigma*g_a\|_{L^2(\R)},
+\]
+where $g_a$ is zero outside the disk projection and $G_\sigma$ is the centered normal density of variance $\sigma^2$.
+
+For a probability $\nu$ on $[0,1]$, let $\mu=\operatorname{sym}\nu$ be the law of $\pm X$ with independent fair sign, $X\sim\nu$, and let $\lambda=r_\#\nu$ be the law of $r(X)$. Write
+\[
+ \Sig(\eta)=\iint\log|x-y|\dd\eta(x)\dd\eta(y),\qquad
+ J(\nu)=\int\log(1+r(x))\dd\nu(x).
+\]
+Use only laws with both energies finite. Join $\mu$ to itself by a weakly continuous path of probabilities on $\R$, with density $\rho_s$ in the interior and flux $j_s$ satisfying $\partial_s\rho+\partial_xj=0$ distributionally. Set
+\[
+ K=\int_0^1\!\int_\R j^2/\rho\dd x\dd s,\qquad
+ P=\frac{\pi^2}3\int_0^1\!\int_\R \rho^3\dd x\dd s .
+\]
+At zero density the quotient is zero for zero flux and infinite otherwise.
+For $t>0$ define
+\begin{equation}
+ F(t)=\max_{\nu,\rho,j}\{\Sig(\lambda)-K/t-tP\}.
+ \label{eq:F}
+\end{equation}
+The path may leave $[-1,1]$. Only its endpoints are prescribed by $\nu$.
+
+\begin{theorem}
+The optimizer in \eqref{eq:F} is unique up to null sets. Write $\mathcal R(t)$ for the expression on the right below. At $t=4\tau^2$ use the optimizer values $\nu_t,\lambda_t,K_t,P_t$. For every $\tau>0$,
+\begin{equation}
+ \boxed{\displaystyle\lim_{L\to\infty}\frac{-\log s_L(\tau/\sqrt L)}L
+ = J(\nu_t)-\Sig(\lambda_t)+\frac{K_t}{2t}+\frac{3tP_t}{2}.}
+ \label{eq:result}
+\end{equation}
+\end{theorem}
+Thus one convex minimization, obtained by negating the objective, specifies the function without a degree limit or a numerical derivative. The factor four comes from the Gaussian inner product and the size of the reflected matrix in Section~4. All logarithms are natural.
+
+\section{The Gaussian return determinant}
+For $N$ increasing nodes $z$ and $N$ increasing nodes $w$ in a fixed compact interval, write
+\[
+ D_N(z,w;t)=\det[e^{-N(z_a-w_b)^2/(2t)}]_{a,b=1}^N,\quad
+ E_N(z)=\frac{2}{N^2}\sum_{a<b}\log|z_b-z_a|.
+\]
+For this lemma we allow any compactly supported common endpoint law on $\R$. Define $A_t(\mu)=\inf(K/t+tP)$ for the paths above with endpoints $\mu$.
+
+\begin{lemma}\label{lem:hc}
+Suppose both empirical laws tend to $\mu$ and $t_N\to t>0$. Then
+\[
+ \limsup N^{-2}\log D_N(z,w;t_N)\le -A_t(\mu)/2,
+\]
+with $A_t(\mu)=+\infty$ by convention for $\Sig(\mu)=-\infty$ throughout the determinant formulas. Equality as a limit holds when both discrete energies converge to $\Sig(\mu)>-\infty$.
+Moreover $-A_t(\mu)/2$ on the finite energy domain is $\Sig(\mu)$ plus a jointly continuous function of $(t,\mu)$ on compact supports.
+\end{lemma}
+\begin{proof}
+Put $\Delta(z)=\prod_{a<b}(z_b-z_a)$.
+The Harish-Chandra--Itzykson--Zuber identity \cite[equation (1.3)]{MC} gives, with $h=t_N$,
+\[
+ D_N=e^{-\frac N{2h}\sum(z_a^2+w_a^2)}
+ \frac{(N/h)^{N(N-1)/2}\Delta(z)\Delta(w)}{\prod_{a=1}^{N-1}a!}
+ \int_{U(N)} e^{N\operatorname{Tr}(ZUWU^*)/h}\dd U ,
+\]
+using diagonal node matrices and Haar probability. The scalar prefactor between the exponential and the integral, excluding Vandermondes, contributes $3/4-\frac12\log t$ after taking $N^{-2}\log$, by summation.
+
+For clarity the unitary convention is
+\[
+ I(\eta,\eta)=\lim_{N\to\infty}\frac1{2N^2}\log
+ \int_{U(N)}\exp\{N\operatorname{Tr}(A_N U B_N U^*)\}\dd U
+\]
+for uniformly bounded spectra with both laws tending to $\eta$. This is exactly the logarithmic convention in \cite[equation (1.3)]{BGH}. We use \cite[Theorems 2.1 and 2.3, equations (2.9)--(2.10)]{BGH} with $\beta=2$. In particular the normalized \emph{logarithm} of the integral with divisor $N^2$ tends to twice their $I$ for the common law $\eta$ of $x/\sqrt t$, $x\sim\mu$. The convergence and continuity extend to arbitrary laws on a common compact set. Indeed changing one sorted diagonal by entries $d_a$ changes the normalized logarithm by at most $C\sum|d_a|/N$ by the trace bound. This is the ordered coupling distance times $C$, and smooth laws are dense. Varying $h$ locally costs $O(|h-t|)$.
+Truncating $\log|x-y|$ below at $-M$ and then letting $M$ increase gives $\limsup E_N\le\Sig(\mu)$, proving the assertion for infinite negative energy.
+
+For finite energy the cited action formula gives
+\[
+ 2I(\eta,\eta)=-\tfrac12 A_1(\eta)-\Sig(\eta)+\int x^2\dd\eta(x)+c_0
+\]
+with universal constant $c_0$. Here $j=\rho u$ with velocity $u$ taken zero on the vacuum set. Conversely, finite kinetic cost forces $j=0$ there. The hypotheses on moments and energy hold by compact support and the finite energy assumption. For the dilation $y=x/\sqrt t$ the density and flux become $\sqrt t\,\rho_s(\sqrt t\,y)$ and $j_s(\sqrt t\,y)$, respectively. This gives $A_1(\eta)=A_t(\mu)$ and $\Sig(\eta)=\Sig(\mu)-\frac12\log t$. Hence the bound and equality follow up to an additive universal constant $c_0+3/4$. The determinant identity gives the claimed continuity after subtracting the energy: the remaining terms are the spherical integral limit, the second moment term and constants depending continuously on $t$.
+
+To fix the constant take $t=1$, $z_a=w_a=Ra/N$ for fixed $R>0$. The discrete energy tends to the uniform energy on $[0,R]$ by the integrable logarithmic Riemann sum. Factoring row and column Gaussians leaves a Vandermonde in $e^{R^2a/N}$, giving exactly
+\[
+ D_N=\prod_{d=1}^{N-1}(1-e^{-R^2d/N})^{N-d}.
+\]
+Thus the normalized logarithm tends to $\int_0^1(1-u)\log(1-e^{-R^2u})\dd u$, which tends to zero as $R\to\infty$ by domination for $R\ge1$. The stationary uniform path costs $\pi^2/(3R^2)$ and costs are nonnegative. This forces $c_0+3/4=0$.
+\end{proof}
+
+\section{Reflection and the equilibrium measure}
+Let $m$ positive nodes $x_1<\cdots<x_m$ and likewise $y$ be bounded independently of $m$, and put $b=m/h$, $h\to t>0$. Define
+\[
+ C^\pm(x,y)=\det[e^{-b(x_a-y_d)^2}\ \pm\ e^{-b(x_a+y_d)^2}]_{a,d=1}^m .
+\]
+For the sorted lists $x^\pm,y^\pm$ of all signed nodes, splitting into even and odd vectors gives
+\[
+ C^+(x,y)C^-(x,y)=D_{2m}(x^\pm,y^\pm;h).
+\]
+We need the even factor at order $m^2$.
+
+\begin{lemma}\label{lem:reflect}
+If $x$ has limiting empirical law $\nu$ on $[0,1]$, then
+\[
+ \limsup m^{-2}\log C^+(x,x)\le -A_t(\operatorname{sym}\nu).
+\]
+If also $y$ tends to $\nu$ and the signed discrete energies both converge to the finite energy of $\operatorname{sym}\nu$, then $m^{-2}\log C^+(x,y)$ tends to this right side.
+\end{lemma}
+\begin{proof}
+After common Gaussian factors are removed, the two determinants expand by Cauchy--Binet in powers $2q$ and $2q+1$, respectively. All terms are positive by the Vandermonde times Schur polynomial formula for alternants. For the same $0\le q_1<\cdots<q_m$ the odd term divided by the even term is
+\[
+ \prod_{a=1}^m\frac{2b x_a y_a}{2q_a+1}.
+\]
+It is at most $(Cm)^m$. This proves the required lower bound from Lemma~\ref{lem:hc}. The upper bound for mixed nodes follows from $C^+(x,y)^2\le C^+(x,x)C^+(y,y)$ by the Gram representation of the even series.
+
+For the diagonal upper bound shift all nodes by $1/m$. Before Gaussian factors are restored each even alternant increases: the differences of squares increase and the Schur polynomial has nonnegative coefficients. Restoring the factors costs at most $e^{O(m)}$. The shifted nodes have the same limiting law. It suffices to work on subsequences with shifted $C^+\ge e^{-Bm^2}$ for some fixed $B$. Truncate the even series at $q\le m^3$. The omitted entry tails are bounded by $e^{-c m^3\log m}$ by the factorial bound, even before Gaussian factors. Entries before these factors are at most $2e^{Cm}$, so determinant expansion bounds the error by $e^{-c' m^3\log m}$. The retained terms account for at least half the even determinant. On them the displayed ratio is at least $(c''m^{-4})^m$. Thus $C^-\ge e^{-O(m\log m)}C^+$ on the shifted diagonal. Apply the product identity and Lemma~\ref{lem:hc}, observing $(2m)^2/m^2=4$.
+\end{proof}
+
+Define $W_t(\nu)=\Sig(r_\#\nu)-A_t(\operatorname{sym}\nu)$, extended by $-\infty$ when either energy is $-\infty$. Lemma~\ref{lem:hc} expresses $W_t$ as the sum of the first energy, twice the signed-law energy and a continuous term. It is jointly upper semicontinuous by truncation. An interior uniform law gives a finite competitor. Compactness gives a maximizer.
+
+For clarity, logarithmic energy on $[-1,1]$ is strictly concave on finite-energy probabilities. Indeed for $x=\cos\theta$, $y=\cos\phi$ use
+\[
+ -\log|x-y|=\log 2+2\lim_{q\uparrow1}
+ \sum_{d\ge1}\frac{q^d}{d}\cos(d\theta)\cos(d\phi).
+\]
+Integration is justified by factoring into $|1-qe^{i(\theta\pm\phi)}|$, each bounded below by $\sqrt q\,|1-e^{i(\theta\pm\phi)}|$ and above by two. The integrated identity extends to infinite energy by Fatou's lemma and the uniform lower bound. Thus the negative energy is a constant plus a sum of squares separating laws by polynomial density. Since $r$ is injective on $[0,1]$ and $A_t$ is convex by mixing densities and fluxes (the perspective $j^2/\rho$ is convex), the maximizer $\nu_t$ is unique. The path exists by \cite[Theorem 2.3]{BGH} and is unique by strict convexity in density and then flux. Joint upper semicontinuity and comparison with the fixed optimizer at $t$ show that $F$ and $t\mapsto\nu_t$ are continuous: any subsequential limit of optimizers at nearby parameters must maximize at $t$.
+
+\section{Gram determinants and an insertion}
+For a polynomial $Q$ put $f_Q(x)=r(x)Q(r(x))$ on $[-1,1]$ and zero elsewhere. Write $H_m(\sigma)$ for the Gram matrix of $G_\sigma*f_{r^j}$, $0\le j<m$, and $Z_m=\det H_m$. Write $\widetilde Z_m$ for the determinant obtained by replacing $r^j$ by $(1+r)r^j$.
+\begin{lemma}\label{lem:free}
+Along every sequence $4m\sigma^2\to t>0$,
+\[
+ m^{-2}\log Z_m(\sigma)\to F(t),\qquad
+ m^{-1}\log(\widetilde Z_m(\sigma)/Z_m(\sigma))\to 2J(\nu_t).
+\]
+\end{lemma}
+\begin{proof}
+Set $h=4m\sigma^2$ and $V(x)=|\Delta(r(x))|\prod_a r(x_a)$, applying $r$ componentwise. The Gaussian inner product is
+\[
+ \int_\R G_\sigma(v-x)G_\sigma(v-y)\dd v
+ =\frac{1}{2\sqrt\pi\,\sigma}\exp\left(-\frac{(x-y)^2}{4\sigma^2}\right).
+\]
+Thus the reflected determinant uses exactly
+\[
+ b=\frac{1}{4\sigma^2}=\frac{m}{h}=\frac{2m}{2h}.
+\]
+The last numerator is the size of the full signed matrix. Folding both variables onto the positive half contributes a factor two to each entry in front of the sum of the two exponentials. Applying the integral determinant identity twice gives
+\[
+ Z_m=(\sqrt\pi\sigma)^{-m}\int V(x)V(y)C^+(x,y)\dd x\dd y ,
+\]
+over two increasing lists in $(0,1)$. Ordering cancels the factorials. The prefactor contributes $o(m^2)$ to the logarithm. If the empirical laws tend to $\nu,\nu'$, the upper limit of the normalized log integrand is at most
+$\frac12(W_t(\nu)+W_t(\nu'))$
+by Lemma~\ref{lem:reflect}, Gram Cauchy--Schwarz and truncation of the $r$ energy. Taking approximate suprema and extracting subsequences proves the integral upper bound.
+
+For the lower bound one may approximate any finite competitor in both energies by bounded densities supported in a compact subinterval of $(0,1)$. First condition on $[\epsilon,1-\epsilon]$ and use integrability of both kernels and absence of atoms. Then add independent uniform noise of radius $\delta\downarrow0$. On this interior interval $\log|r(x)-r(y)|-\log|x-y|$ extends continuously, as does $\log(x+y)$. For the remaining logarithm, the averaged $\log|d+\delta(U-V)|$ for independent uniforms on $[-1,1]$ is bounded below by $\log|d|-C$: split at $|d|=4\delta$ and use the bounded density of $U-V$ after scaling in the small case. The uniform upper bound and dominated convergence prove the approximation.
+
+For such a density take midpoint quantiles and let each node in both lists vary independently within $m^{-3}$ of its quantile. The volume has logarithm $-O(m\log m)$. Spacings are at least $c|a-d|/m$ by the density bound, also after applying $r$ in absolute difference. The signed lists have the same property by the interior support. Consequently all required discrete energies converge uniformly on the boxes: pairs at index distance at most $\epsilon m$ contribute at most $O(\epsilon(1+|\log\epsilon|))$ in normalized absolute value by summing the logarithms, and other pairs stay separated. The products of $r$ cost $O(m)$ in the logarithm. Lemma~\ref{lem:reflect} now gives the lower bound $W_t(\nu)$ on these boxes (uniformity follows by choosing any sequence therein). Approximation proves the first limit.
+
+Normalize the positive integrand to a probability. Outside any weak neighborhood of $(\nu_t,\nu_t)$ the preceding compact upper bound has a strict gap by uniqueness. The probability there is at most $e^{-c m^2}$ for large $m$. The insertion multiplies the integrand by
+$\prod_a(1+r(x_a))(1+r(y_a))$, between $1$ and $4^m$. Its logarithm divided by $m$ is the sum of $J$ on the two empirical laws. Shrinking the neighborhood proves the second assertion.
+\end{proof}
+
+\section{Recovering one degree at every width}
+With the width held fixed define
+\[
+ m_n(\sigma)=\min_{\deg Q\le n,\ Q(-1)=1}\|G_\sigma*f_Q\|_2,\qquad
+ b_n(\sigma)=-2\log m_n(\sigma).
+\]
+The scalar minimum here uses evaluation, as in \cite[Sections 8--9, 20]{ZC}. Gaussian convolution is injective, so these minima are positive. In the basis $1,(1+r),\ldots,(1+r)r^{n-1}$ the change of basis is unit triangular. Orthogonal projection gives
+\[
+ b_n=\log(\widetilde Z_n/Z_n)-(\log Z_{n+1}-\log Z_n).
+\]
+It is nondecreasing both in $n$ by nesting and in $\sigma$ by Fourier contraction.
+
+The function $F$ is convex. Indeed, by Plancherel and the integral determinant identity, $Z_m(\sqrt{t/(4m)})$ is an integral of $e^{-t\sum_a\xi_a^2/(4m)}$ against a positive measure independent of $t$, with density proportional to the squared modulus of the Fourier evaluation determinant of the $f_{r^j}$. Apply H\"older and Lemma~\ref{lem:free}.
+
+Fix $\sigma_n^2=t/(4n)$ and $0<a<b$. Summing at this one width gives
+\begin{align*}
+ \lim_{n\to\infty}\frac1{n^2}\sum_{k=\lfloor an\rfloor}^{\lfloor bn\rfloor-1}b_k(\sigma_n)
+ &=\int_a^b 2uJ(\nu_{ut})\dd u -[u^2 F(ut)]_a^b .
+\end{align*}
+Indeed the differences $\log Z_{k+1}-\log Z_k$ telescope. The insertion estimate is uniform over these indices by subsequence extraction of $k/n$ and continuity. This avoids differencing two uncontrolled $o(n^2)$ errors.
+
+The insertion uses $4k\sigma_n^2=kt/n$ even when $k\ne n$. At a differentiability point of $F$, bound $b_n/n$ by the left and right averages with endpoints $1-\epsilon,1$ and $1,1+\epsilon$, respectively, dividing the displayed limits by $\epsilon$. Letting $\epsilon\downarrow0$ gives
+\begin{equation}
+ \lim_n b_n(\sqrt{t/(4n)})/(2n)=J(\nu_t)-F(t)-tF'(t)/2 .
+ \label{eq:diff}
+\end{equation}
+The right side is nondecreasing on the differentiability set by width monotonicity. At any $t>0$ approach from either side through this dense set. Continuity of $J(\nu_t)$ and $F$ implies $F'_-(t)\ge F'_+(t)$, since the coefficient of the derivative is negative. Convexity forces equality. Thus \eqref{eq:diff} holds everywhere, with continuous right side. Width monotonicity also gives the same limit for $4n\sigma_n^2\to t$ by squeezing between fixed nearby parameters.
+
+Keeping the optimizing triple at $t$ fixed in \eqref{eq:F} gives a differentiable lower support touching $F$ at $t$, hence $F'(t)=K_t/t^2-P_t$. Substitution gives precisely the right side of \eqref{eq:result} for the scalar problem.
+
+\section{Returning to the physical field}
+We include the reduction of Zhang and Cui \cite[Sections 3--9, 12--14]{ZC} to specify exactly how the result applies to the constrained minimum. The exponential lower bound needed below now follows directly from \eqref{eq:diff}.
+
+Write $|Q|_1$ for the sum of absolute monomial coefficients. First,
+\[
+ m_n(\sigma)=\min_{\deg Q\le n,\ |Q|_1=1}\|G_\sigma*f_Q\|_2 .
+\]
+Indeed expanding the folded exponential kernel shows that $H_{n+1}=M^\top D M$ with strictly positive diagonal weights from the even exponential series and
+\[
+ M_{qj}=\int_0^1 x^{2q}e^{-x^2/(4\sigma^2)}r(x)^{j+1}\dd x,\quad q\ge0 .
+\]
+Every ordered minor of size $d$ of $M$ has sign $(-1)^{d(d-1)/2}$ by integrating the two alternants on increasing nodes, since $r$ decreases. Cauchy--Binet on truncations and then positivity of every summand give strictly positive ordered minors of $H_{n+1}$. Its inverse has checkerboard signs. Thus among sign vectors $\delta$ the largest $\delta^\top H_{n+1}^{-1}\delta$ occurs at $\delta_j=(-1)^j$, by termwise comparison. Duality of the Gram norm gives the claim, and the evaluation minimizer has $|Q|_1=Q(-1)=1$.
+
+Put $c=\cos i$, $s=\sin i$, $C_j=P'_{j+1}$, $A=\sum a_\ell C_\ell$ and $\mathcal B C_j=C_{j-1}$ with $C_{-1}=0$. Differentiating the potential gives $B_z=\omega_z A(k\cdot\omega)-c(\mathcal BA)(k\cdot\omega)$ by the Legendre recurrence. With $y=r\sin\theta$, $w=\cos(\theta-i)$ and integrals over $[-\pi/2,\pi/2]$, this yields $g_a=f_Q$ where
+\[
+ Q(r)=\sum_{j\ge0}\left(U_j A_j r^{j+1}-V_j(\mathcal BA)_j r^j\right),\quad
+ U_j=\int\cos^2\theta\,w^j\dd\theta,\quad V_j=c\int\cos\theta\,w^j\dd\theta .
+\]
+Subscripts on polynomials denote monomial coefficients. Expanding in sine powers gives positivity, and integration by parts gives
+$U_j-V_{j+1}=s\int\sin\theta\,w^{j+1}\dd\theta/(j+1)\ge0$.
+A window of radius comparable to $(j+1)^{-1/2}$ at $i$ gives $U_j\gtrsim_i(j+1)^{-1/2}$ since negative contributions are $O(s^j)$. Leading degrees show injectivity and codimension two in degrees through $L+1$.
+
+Here are details of the inverse estimate. The columns of $\mathcal B$ in monomials are nonnegative and sum to at most one. To see this let $N C_j=j C_j$ and $\mathcal D=N(N+3)=(z^2-1)\partial_z^2+4z\partial_z$ by the Legendre equation. The derivative recurrence gives
+$\mathcal B=((1-z^2)\partial_z+zN)(N+2)^{-1}$.
+For $v=(N+2)^{-1}z^m$ use
+\[
+ v=\frac1\pi\int_0^\infty\frac{\sqrt u}{u+1/4}
+ (\mathcal D+9/4+u)^{-1}z^m\dd u .
+\]
+This follows on each eigenvector by partial fractions after $u=p^2$. The resolvent polynomial has positive leading coefficient and successive ratios of coefficients at $k-2$ and $k$ equal to
+$k(k-1)/((k-2)(k+1)+9/4+u)<1$ for $k\ge2$ of matching parity. Thus $[z^{k-1}]\mathcal Bz^m=k(v_k-v_{k-2})\ge0$ for $1\le k\le m$, with missing coefficients zero. Higher degrees vanish by definition. The recurrence
+$(2j+3)zC_j=(j+1)C_{j+1}+(j+2)C_{j-1}$ expands $z^m$ positively in this basis. Since $C_j(1)=(j+1)(j+2)/2$ increases, lowering cannot increase its value at one.
+
+Consequently $A_j=Q_{j+1}/U_j+(V_{j+1}/U_j)(\mathcal BA)_{j+1}$ is solved by a terminating geometric sum of norm at most $L+1$ in coefficient one-norm, since the second map lowers degree by at least two and has norm at most one. Orthogonality of $C_j$ in weight $1-z^2$ with squared norms $2(j+1)(j+2)/(2j+3)$ gives
+\[
+ B_*\lesssim |A|_1\lesssim_i (L+1)^{3/2}|Q|_1,\qquad
+ \sup_{[-1,1]}|Q|\le C(L+1)^C B_* .
+\]
+The latter follows by integrating the angular expression at $rw\in[-1,1]$ using $|P'_j|\le j^2$ by Markov's inequality. This proves $s_L\gtrsim_i (L+1)^{-3/2}m_{L+1}$.
+
+Conversely choose the scalar minimizer of degree at most $L-3$ and multiply by $p(r)=b_0+b_1r^2+b_2r^4$, $\max|b_j|=1$, imposing the two homogeneous range constraints. Since $|Q|_1=Q(-1)=1$, Markov's inequality gives $|Q|\ge1/2$ on an interval at $-1$ of length comparable to $L^{-2}$. Interpolation at five equally spaced points there bounds $\sup|p|$ on that interval below by a constant times $L^{-8}$. The field for $pQ$ therefore has at least inverse polynomial norm.
+
+Finally set $\sigma=\tau/\sqrt L$, $v=G_\sigma*f_Q$. We have $\|v\|_2\ge e^{-C_\tau L}$ by \eqref{eq:diff} and $|f_Q|\le1$. For any fixed nonnegative integers $a,b$, $\|y^a\partial_y^b v\|_2\le C(L+1)^C\|v\|_2$. Indeed on frequencies $|\xi|\le ML$ the derivative costs $(ML)^b$, and above this cutoff $|\xi|^b e^{-\sigma^2\xi^2/2}\le e^{-(C_\tau+1)L}$ for sufficiently large fixed $M$. On $|y|\le L$ the weight costs $L^a$ and outside, Gaussian derivative decay from support $[-1,1]$ gives a weighted tail $O(e^{-c_\tau L^3})$. Since $p(r(x))$ is a bounded-coefficient polynomial in $x$ of degree at most four, iterating
+$G_\sigma*(xf)=(y+\sigma^2\partial_y)(G_\sigma*f)$
+and normalizing the field gives $s_L\le C(L+1)^C m_{L-3}$. Both bounding scalar degrees satisfy $4n\sigma^2\to4\tau^2$ and $n/L\to1$. This proves the theorem. \hfill$\square$
+
+\section{Checks at the two ends of the transition}
+The formula also recovers the endpoint behavior in \cite{ZC}. As $t\downarrow0$, $F(t)\to-\log4$. Indeed the largest energy on $[0,1]$ is $-\log4$, attained uniquely by the arcsine law, by rescaling the cosine expansion above (all nonconstant cosine moments vanish). Its pullback under $r$ has density $x/(\pi r(x)\sqrt{r(x)(1-r(x))})$ on $(0,1)$, with at most an integrable power singularity of order $3/4$ at one and bounded at zero. Thus both energies are finite by H\"older's inequality. Approximate by interior bounded densities as before and use stationary paths, of cost $O(t)$ for each fixed approximation. It follows that $K_t/t+tP_t\to0$ and $\lambda_t$ converges weakly to the arcsine law by uniqueness. The limiting rate is
+\[
+ \log4+\frac1\pi\int_0^\pi\log((3+\cos\theta)/2)\dd\theta
+ =\log(3+\sqrt8).
+\]
+The last equality follows by factoring $3+\cos\theta$ as a constant times $|1+(3-\sqrt8)e^{i\theta}|^2$ and averaging the logarithmic series.
+
+For $t\ge1$ the determinant identity in Lemma~\ref{lem:hc} gives uniformly on finite competitors
+\[
+ -A_t(\mu)=2\Sig(\mu)+3/2-\log t+O(1/t)
+\]
+since the normalized log integral and the quadratic term are bounded in absolute value by $1/t$ each on $[-1,1]$. Taking suprema yields $F(t)=-\log t+C+O(1/t)$ for a finite constant $C$. More precisely, $C$ is $3/2$ plus the maximum of $\Sig(r_\#\nu)+2\Sig(\operatorname{sym}\nu)$. The maximizer $\nu_\infty$ is unique by strict concavity. Uniformity of the error and compactness imply $\nu_t\to\nu_\infty$. Convex secants from $(1-\epsilon)t$ and $(1+\epsilon)t$ bound $tF'(t)$ in the limit from below by $\log(1-\epsilon)/\epsilon$ and from above by $-\log(1+\epsilon)/\epsilon$. Thus $tF'(t)\to-1$. Equation~\eqref{eq:diff} yields
+\[
+ \mathcal R(4\tau^2)=2\log\tau+\log4+J(\nu_\infty)-C+\tfrac12+o(1)
+ \qquad(\tau\to\infty).
+\]
+
+\paragraph{A separate check of the scale.}
+Let the positive nodes be $x_a=(a-\tfrac12)R/(2m)$, $1\le a\le m$, with $0<R\le2$. The full signed list is an equally spaced grid of step $R/(2m)$. With $h=4m\sigma^2$ fixed, the exact product in Section~2 after dilation yields
+\[
+ \lim_{m\to\infty}\frac{\log D_{2m}(x^\pm,x^\pm;h)}{(2m)^2}
+ =\int_0^1(1-u)\log(1-e^{-R^2u/h})\dd u .
+\]
+This is strictly decreasing in $h$, so a constant factor in the time argument affects even the leading determinant asymptotic.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{ZC} X. Zhang and Z. Cui, \emph{The weakest stellar magnetic signal}, supporting note to Physics Commons proposal \#10728,
+\href{https://github.com/DelicateNorman/stellar-field-sensitivity/blob/b1fd6318e099da8f44ab633c9c47eba221dd1708/proof.md}{version b1fd6318}. The model and scalar reduction are due to the proposers.
+\bibitem{BGH} S. Belinschi, A. Guionnet and J. Huang, \emph{Large deviation principles via spherical integrals}, \href{https://arxiv.org/abs/2004.07117v3}{arXiv:2004.07117v3}, equation (1.3) and Section 2.1.
+\bibitem{MC} C. McSwiggen, \emph{The Harish-Chandra integral: An introduction with examples}, \href{https://arxiv.org/abs/1806.11155v2}{arXiv:1806.11155v2}, equation (1.3).
+\end{thebibliography}
+\paragraph{Reproducibility.}
+The accompanying scripts \texttt{check.py} and \texttt{independent.py} test finite identities, the Gaussian scale and low-degree physical minima. Section~5 supplies the limiting argument independently of these computations.
+\paragraph{Disclosure.} OpenAI Codex assisted with literature searches, proof development and manuscript preparation.
+\end{document}

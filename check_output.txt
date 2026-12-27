@@ -1,0 +1,14 @@
+Python 3.12.16
+Running check.py
+59 checks passed. Maximum relative discrepancy 2.64E-78
+Running independent.py
+NumPy 2.3.5
+12 kernel cases, max absolute error 1.2212453270876722e-14
+Negative controls, minimum discrepancies (Gram, reflection, combined) [0.07600191 0.07749101 0.20963299]
+8 grid products passed
+L 2 physical 1.4878513025229354 1.4878513025229327
+L 4 physical 2.1744329521356223 2.1744329521356316
+L=4 scalar 4.204161351737866 4.204161351794602
+L 8 physical 2.8754939942347453 2.8754939950550447
+All independent tests passed
+PASS (local checks only)
